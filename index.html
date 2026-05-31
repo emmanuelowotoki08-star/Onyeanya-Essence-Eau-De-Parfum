@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Onyeanya • Essence Eau De Parfum</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap');
+        
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+        }
+        
+        .heading-font {
+            font-family: 'Playfair Display', sans-serif;
+        }
+
+        .bottle-float {
+            animation: floatBottle 4s ease-in-out infinite;
+        }
+
+        @keyframes floatBottle {
+            0%, 100% { transform: translateY(0px) rotate(-3deg); }
+            50% { transform: translateY(-30px) rotate(3deg); }
+        }
+
+        .nav-link {
+            position: relative;
+        }
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -4px;
+            width: 0;
+            height: 2px;
+            background: #d4af37;
+            transition: all 0.4s ease;
+        }
+        .nav-link:hover:after {
+            width: 100%;
+        }
+
+        .price {
+            font-size: 2.8rem;
+            line-height: 1;
+        }
+    </style>
+</head>
+<body class="bg-zinc-950 text-white">
+    <!-- NAVBAR -->
+    <nav class="sticky top-0 z-50 bg-black border-b border-zinc-800">
+        <div class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-gradient-to-br from-amber-400 to-yellow-600 rounded-2xl flex items-center justify-center text-black font-bold text-3xl">O</div>
+                <span class="heading-font text-3xl font-semibold tracking-tight">ONYEANYA</span>
+            </div>
+            
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium">
+                <a href="#" onclick="navigateTo('shop')" class="nav-link text-white">SHOP</a>
+                <a href="#" onclick="navigateTo('story')" class="nav-link text-white">OUR STORY</a>
+                <a href="#" onclick="navigateTo('notes')" class="nav-link text-white">NOTES</a>
+                <a href="#" onclick="navigateTo('journal')" class="nav-link text-white">JOURNAL</a>
+            </div>
+
+            <div class="flex items-center gap-6">
+                <button onclick="toggleSearch()" class="text-xl hover:text-amber-400"><i class="fa-solid fa-magnifying-glass"></i></button>
+                <button onclick="toggleCart()" class="relative text-xl hover:text-amber-400">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span id="cart-count" class="absolute -top-1 -right-1 text-[10px] bg-amber-400 text-black w-4 h-4 flex items-center justify-center rounded-full font-bold">0</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <div class="max-w-7xl mx-auto px-6 py-16 lg:py-24">
+        <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+            
+            <!-- Perfume Bottle Image -->
+            <div class="relative">
+                <div class="absolute -inset-6 bg-gradient-to-br from-amber-400/10 to-transparent rounded-[4rem] -z-10"></div>
+                
+                <div class="bg-zinc-900 rounded-3xl overflow-hidden border border-amber-400/30 shadow-2xl">
+                    <img 
+                        src="https://picsum.photos/id/1015/800/920" 
+                        alt="Onyeanya Essence Eau De Parfum"
+                        class="w-full h-full object-cover bottle-float"
+                        id="perfume-image">
+                </div>
+
+                <!-- Floating elements -->
+                <div class="absolute -top-6 -right-6 bg-black text-amber-400 px-5 py-3 rounded-2xl text-sm font-medium shadow-xl border border-amber-400/30">
+                    ✨ LIMITED EDITION
+                </div>
+                <div class="absolute bottom-10 -left-4 bg-emerald-400/10 text-emerald-400 px-6 py-2 rounded-3xl text-sm backdrop-blur-md">
+                    In Stock • Free Shipping
+                </div>
+            </div>
+
+            <!-- Product Information -->
+            <div class="space-y-8">
+                <div>
+                    <span class="uppercase text-amber-400 text-sm tracking-[2px] font-medium">Signature Collection</span>
+                    <h1 class="heading-font text-5xl lg:text-6xl leading-none mt-4 font-semibold tracking-tighter">
+                        Onyeanya Essence<br>Eau De Parfum
+                    </h1>
+                </div>
+
+                <div class="flex items-center gap-4">
+                    <div class="flex text-amber-400 text-xl">★★★★☆</div>
+                    <span class="text-zinc-400">(287 reviews)</span>
+                </div>
+
+                <p class="text-zinc-300 text-lg leading-relaxed">
+                    A radiant floral and woody masterpiece. Warm jasmine, golden amber, and exotic woods create an unforgettable, luxurious scent inspired by African elegance.
+                </p>
+
+                <!-- Price -->
+                <div class="flex items-end gap-4">
+                    <span class="price text-amber-400 font-semibold">$149.99</span>
+                    <span class="text-zinc-500 line-through text-3xl">$189.99</span>
+                </div>
+
+                <!-- Size Options -->
+                <div>
+                    <p class="text-sm text-zinc-400 mb-4">CHOOSE SIZE</p>
+                    <div class="flex gap-4">
+                        <button onclick="selectSize(this)" class="size-btn active border-2 border-amber-400 px-8 py-4 rounded-3xl text-sm font-semibold">50ml</button>
+                        <button onclick="selectSize(this)" class="size-btn border border-zinc-700 hover:border-amber-400 px-8 py-4 rounded-3xl text-sm font-semibold">100ml</button>
+                    </div>
+                </div>
+
+                <!-- Quantity -->
+                <div class="flex items-center gap-6">
+                    <div>
+                        <p class="text-sm text-zinc-400 mb-3">QUANTITY</p>
+                        <div class="flex border border-zinc-700 rounded-3xl">
+                            <button onclick="changeQty(-1)" class="w-12 h-12 text-2xl hover:bg-zinc-900">-</button>
+                            <span id="quantity" class="w-12 text-center text-xl font-medium py-3">1</span>
+                            <button onclick="changeQty(1)" class="w-12 h-12 text-2xl hover:bg-zinc-900">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Add to Cart -->
+                <button onclick="addToCart()" 
+                        class="w-full bg-gradient-to-r from-amber-400 to-yellow-500 text-black font-semibold py-6 rounded-3xl text-lg flex items-center justify-center gap-3 hover:brightness-110 transition-all">
+                    <i class="fa-solid fa-cart-plus"></i>
+                    ADD TO CART • $149.99
+                </button>
+
+                <div class="flex justify-between text-xs text-zinc-400 pt-4">
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-truck"></i>
+                        <span>Free shipping over $100</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-shield"></i>
+                        <span>Premium Quality</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- NOTES SECTION -->
+    <div class="bg-black py-20">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <h2 class="heading-font text-4xl mb-12">The Fragrance Journey</h2>
+            <div class="grid md:grid-cols-3 gap-10">
+                <div>
+                    <div class="text-5xl mb-4">🌿</div>
+                    <h3 class="text-xl font-semibold mb-2">Top Notes</h3>
+                    <p class="text-zinc-400">Bergamot, Mandarin, Pink Pepper</p>
+                </div>
+                <div>
+                    <div class="text-5xl mb-4">🌸</div>
+                    <h3 class="text-xl font-semibold mb-2">Heart Notes</h3>
+                    <p class="text-zinc-400">Jasmine, Rose, Ylang Ylang</p>
+                </div>
+                <div>
+                    <div class="text-5xl mb-4">🌰</div>
+                    <h3 class="text-xl font-semibold mb-2">Base Notes</h3>
+                    <p class="text-zinc-400">Amber, Sandalwood, Vanilla</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-zinc-950 py-16 border-t border-zinc-900">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <div class="flex justify-center items-center gap-3 mb-8">
+                <div class="w-10 h-10 bg-gradient-to-br from-amber-400 to-yellow-600 rounded-2xl flex items-center justify-center text-black text-3xl font-bold">O</div>
+                <span class="heading-font text-4xl">ONYEANYA</span>
+            </div>
+            <p class="text-zinc-400">Handcrafted luxury fragrances from Lagos, Nigeria</p>
+            <p class="text-xs text-zinc-500 mt-12">© 2026 Onyeanya Fragrances • All Rights Reserved</p>
+        </div>
+    </footer>
+
+    <!-- CART MODAL -->
+    <div id="cart-modal" class="hidden fixed inset-0 bg-black/80 flex items-center justify-center z-50">
+        <div class="bg-zinc-900 rounded-3xl p-8 max-w-md w-full mx-4">
+            <div class="flex justify-between items-center mb-8">
+                <h3 class="text-2xl font-semibold">Your Cart</h3>
+                <button onclick="toggleCart()" class="text-3xl text-zinc-400">×</button>
+            </div>
+            <div id="cart-items" class="space-y-6"></div>
+            <div class="mt-8 pt-6 border-t border-zinc-700">
+                <div class="flex justify-between text-xl font-medium">
+                    <span>Total</span>
+                    <span id="cart-total">$0.00</span>
+                </div>
+                <button onclick="checkout()" class="mt-8 w-full bg-white text-black py-6 rounded-3xl font-semibold">CHECKOUT</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let quantity = 1;
+        let cart = [];
+
+        function changeQty(n) {
+            quantity = Math.max(1, quantity + n);
+            document.getElementById("quantity").textContent = quantity;
+        }
+
+        function selectSize(el) {
+            document.querySelectorAll('.size-btn').forEach(btn => btn.classList.remove('active', 'border-amber-400'));
+            el.classList.add('active', 'border-amber-400');
+        }
+
+        function addToCart() {
+            cart.push({ name: "Onyeanya Essence Eau De Parfum", price: 149.99, qty: quantity });
+            updateCartCount();
+            
+            const toast = document.createElement("div");
+            toast.style.cssText = "position:fixed; bottom:30px; left:50%; transform:translateX(-50%); background:#d4af37; color:black; padding:16px 32px; border-radius:9999px; font-weight:600; z-index:9999;";
+            toast.textContent = "Added to cart ✨";
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 2200);
+        }
+
+        function updateCartCount() {
+            document.getElementById("cart-count").textContent = cart.length;
+        }
+
+        function toggleCart() {
+            const modal = document.getElementById("cart-modal");
+            modal.classList.toggle("hidden");
+            if (!modal.classList.contains("hidden")) renderCart();
+        }
+
+        function renderCart() {
+            const container = document.getElementById("cart-items");
+            container.innerHTML = "";
+            let total = 0;
+            cart.forEach((item, index) => {
+                total += item.price * item.qty;
+                const itemHTML = `
+                    <div class="flex gap-4">
+                        <img src="https://picsum.photos/id/1015/80/80" class="w-20 h-20 object-cover rounded-2xl">
+                        <div class="flex-1">
+                            <div class="font-medium">${item.name}</div>
+                            <div class="text-zinc-400">${item.qty} × 50ml</div>
+                        </div>
+                        <div class="text-right">
+                            <div class="font-semibold">$${(item.price * item.qty).toFixed(2)}</div>
+                            <button onclick="removeFromCart(${index})" class="text-red-400 text-sm mt-2">Remove</button>
+                        </div>
+                    </div>
+                `;
+                container.innerHTML += itemHTML;
+            });
+            document.getElementById("cart-total").textContent = "$" + total.toFixed(2);
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartCount();
+            renderCart();
+        }
+
+        function checkout() {
+            alert("🎉 Thank you for your purchase! This is a stunning demo website.");
+            cart = [];
+            updateCartCount();
+            toggleCart();
+        }
+
+        function toggleSearch() {
+            const query = prompt("Search fragrances:");
+            if (query) alert("🔍 Looking for: " + query + " (Demo search)");
+        }
+
+        function navigateTo(page) {
+            alert(`Navigating to ${page.toUpperCase()}... (Beautiful demo site)`);
+        }
+
+        // Initialize
+        window.onload = () => {
+            document.querySelector('.size-btn').classList.add('active', 'border-amber-400');
+            console.log("%cOnyeanya Luxury Portfolio Loaded ✨", "color: #d4af37; font-size: 16px;");
+        };
+    </script>
+</body>
+                                                </html>
